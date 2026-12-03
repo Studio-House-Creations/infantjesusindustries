@@ -510,7 +510,7 @@ export default function FooterSection() {
               </div>
               <div className="flex min-w-0 items-start gap-3.5">
                 <Mail size={17} className="mt-1 shrink-0 text-[#931D13]" aria-hidden="true" />
-                <a className="min-w-0 break-all transition-colors hover:text-[#931D13] hover:underline" href="mailto:infontjesusindustries@gmail.com">infontjesusindustries@gmail.com</a>
+                <a className="min-w-0 break-all transition-colors hover:text-[#931D13] hover:underline" href="mailto:infantjesusindustries2020@gmail.com">infantjesusindustries2020@gmail.com</a>
               </div>
             </div>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.14em] text-[#931D13] transition-[gap] hover:gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#931D13]">
