@@ -25,6 +25,7 @@ import ss3 from "../assets/ss3.webp";
 import ss4 from "../assets/ss4.webp";
 import ss5 from "../assets/ss5.webp";
 import ss6 from "../assets/ss6.webp";
+import ss7 from "../assets/ss7.webp";
 
 /**
  * INFANT JESUS INDUSTRIES — IMAGE-FIRST ADAPTIVE PROJECT GALLERY
@@ -36,7 +37,7 @@ import ss6 from "../assets/ss6.webp";
  * no object-cover crop, no letterbox or white mat). Mixed portrait and
  * landscape photographs naturally produce different-height cards.
  *
- * Uses the original ../assets/s1-s4.png and service1-service4.png imports.
+ * Uses your existing .webp asset imports.
  * Replace src/Pages/Project.jsx; no additional CSS file required.
  * Mobile background only changes below 768px; desktop appearance is preserved.
  */
@@ -108,7 +109,7 @@ const PROJECTS = [
     detail: "A design reference featuring metallic rolling shutters on a modern commercial frontage.",
   },
 {
-  id: "modern-grill-gate",
+  id: "modern-grill-gate-floral",
   title: "Modern Grill Gates",
   category: "Grill Gates",
   subtitle: "Contemporary entrance gate with floral detailing",
@@ -137,7 +138,7 @@ const PROJECTS = [
 },
 
 {
-  id: "truss-works-service",
+  id: "industrial-steel-cladding-s6",
   title: "Industrial Steel Cladding",
   category: "Truss Works",
   subtitle: "Industrial shed exterior and metal sheet cladding",
@@ -146,7 +147,7 @@ const PROJECTS = [
     "A large industrial shed featuring charcoal-black corrugated metal sheet cladding, a structural steel framework, and a sloped metal roof. The exterior showcases uniform vertical panels, clean finishing, and a modern industrial appearance, highlighting steel fabrication and exterior cladding work.",
 },
 {
-  id: "truss-works-service",
+  id: "industrial-steel-cladding-service7",
   title: "Industrial Steel Cladding",
   category: "Truss Works",
   subtitle: "Industrial shed exterior and metal sheet cladding",
@@ -155,7 +156,7 @@ const PROJECTS = [
     "A large industrial shed featuring charcoal-black corrugated metal sheet cladding, a structural steel framework, and a sloped metal roof. The exterior showcases uniform vertical panels, clean finishing, and a modern industrial appearance, highlighting steel fabrication and exterior cladding work.",
 },
 {
-  id: "truss-works-service",
+  id: "industrial-steel-cladding-service8",
   title: "Industrial Steel Cladding",
   category: "Truss Works",
   subtitle: "Industrial shed exterior and metal sheet cladding",
@@ -210,7 +211,7 @@ const PROJECTS = [
   {
     id: "staircase-metal-partition",
     title: "Staircase Metal Railing",
-    category: "Stainless Steel Works",
+    category: "Stainless Steel",
     subtitle: "Floor-to-ceiling stairwell railing with linear detailing",
     image: ss2,
     detail:
@@ -260,9 +261,30 @@ const PROJECTS = [
     detail:
       "An outdoor rooftop staircase featuring a black metal framework, open slatted steps, horizontal safety railings, and decorative spherical post caps. The staircase includes a turning landing and diagonal support structure, presenting a practical industrial-inspired design.",
   },
+
+  {
+    id: "rolling-shutters-service",
+    title: "Rolling Shutters",
+    category: "Rolling Shutters",
+    subtitle: "Commercial access solutions",
+    image: ss7,
+    detail: "A design reference featuring metallic rolling shutters on a modern commercial frontage.",
+  },
+  
 ];
 
-const FILTERS = ["All Works", "Grill Gates", "Truss Works", "Stainless Steel", "Rolling Shutters"];
+// Every visible filter corresponds to a real project category.
+// Additional categories (Window Grills, Security Doors, Steel Fabrication)
+// are added automatically so those projects do not get misclassified.
+const FILTERS = [
+  "All Works",
+  ...["Grill Gates", "Truss Works", "Stainless Steel", "Rolling Shutters"].filter(
+    (category) => PROJECTS.some((project) => project.category === category)
+  ),
+  ...[...new Set(PROJECTS.map((project) => project.category))].filter(
+    (category) => !["Grill Gates", "Truss Works", "Stainless Steel", "Rolling Shutters"].includes(category)
+  ),
+];
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -536,23 +558,30 @@ export default function ProjectsPage() {
   const [filter, setFilter] = useState("All Works");
   const [viewerId, setViewerId] = useState(null);
 
-  const selected = PROJECTS[featured];
+  // One dataset powers the featured hero, gallery AND fullscreen viewer.
   const filteredProjects = useMemo(
     () => filter === "All Works" ? PROJECTS : PROJECTS.filter((item) => item.category === filter),
     [filter]
   );
-  const viewerProjects = filteredProjects.some((item) => item.id === viewerId) ? filteredProjects : PROJECTS;
+  const selected = filteredProjects[featured] ?? filteredProjects[0];
+  const viewerProjects = filteredProjects;
   const viewerIndex = viewerProjects.findIndex((item) => item.id === viewerId);
+
+  const chooseFilter = useCallback((category) => {
+    setFilter(category);
+    setFeatured(0);        // Reset the featured photo to the selected category.
+    setViewerId(null);    // Never retain a viewer from the previous category.
+  }, []);
 
   const closeViewer = useCallback(() => setViewerId(null), []);
   const moveViewer = useCallback((step) => {
     setViewerId((previous) => {
-      const collection = filter === "All Works" ? PROJECTS : PROJECTS.filter((item) => item.category === filter);
+      const collection = filteredProjects;
       const index = collection.findIndex((item) => item.id === previous);
       if (index < 0) return collection[0]?.id ?? null;
       return collection[(index + step + collection.length) % collection.length].id;
     });
-  }, [filter]);
+  }, [filteredProjects]);
 
   useLayoutEffect(() => {
     if (!rootRef.current || reducedMotion()) return;
@@ -581,7 +610,7 @@ export default function ProjectsPage() {
       .to(beam, { xPercent: 450, opacity: .48, duration: 1.1, ease: "power2.inOut" }, .18)
       .to(beam, { opacity: 0, duration: .17 }, 1.15);
     return () => { timeline.kill(); gsap.set([photo, a, b, beam], { clearProps: "transform,filter,opacity" }); };
-  }, [featured]);
+  }, [selected.id]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -686,12 +715,12 @@ export default function ProjectsPage() {
               Built to<br /><span className="font-serif font-normal italic text-[#98140E]">stand out.</span>
             </h1>
             <p className="mt-6 max-w-[500px] text-[15px] leading-[1.9] text-[#677583] sm:mt-8 sm:text-[16px]">
-              Explore thoughtful metalwork through four fabrication specializations. Every detail deserves a closer look.
+              Explore our range of metal fabrication projects. Every detail deserves a closer look.
             </p>
             <a href="#project-gallery" className="iji-pg-arrow-trigger mt-8 inline-flex items-center gap-5 rounded-full bg-[#98140E] px-6 py-4 text-[11px] font-bold uppercase tracking-[.12em] text-white shadow-[0_14px_34px_rgba(152,20,14,.22)] transition-transform hover:-translate-y-1 sm:mt-10">
               Explore the gallery <HoverArrow size={19} />
             </a>
-            <p className="mt-8 font-mono text-[10px] uppercase tracking-[.16em] text-[#8D99A4]">04 fabrication specializations / Trichy, Tamil Nadu</p>
+            <p className="mt-8 font-mono text-[10px] uppercase tracking-[.16em] text-[#8D99A4]">Fabrication projects / Trichy, Tamil Nadu</p>
           </div>
           <div data-pg-intro className="min-w-0">
             <div className="relative overflow-hidden rounded-[14px] bg-[#D8DEE4] shadow-[0_32px_80px_rgba(29,40,50,.22)]">
@@ -710,12 +739,12 @@ export default function ProjectsPage() {
                 <h2 className="mt-1 truncate font-serif text-[clamp(1.4rem,2.3vw,2.05rem)] tracking-[-.03em] text-[#29333D]">{selected.title}</h2>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                <button type="button" onClick={() => setFeatured((i) => (i - 1 + PROJECTS.length) % PROJECTS.length)} aria-label="Previous featured project" className="grid h-11 w-11 place-items-center rounded-full border border-[#C8D0D7] bg-white text-[#29333D] transition-colors hover:bg-[#98140E] hover:text-white"><ArrowLeft size={18}/></button>
-                <button type="button" onClick={() => setFeatured((i) => (i + 1) % PROJECTS.length)} aria-label="Next featured project" className="grid h-11 w-11 place-items-center rounded-full bg-[#98140E] text-white transition-colors hover:bg-[#B72D22]"><ArrowRight size={18}/></button>
+                <button type="button" onClick={() => setFeatured((i) => (i - 1 + filteredProjects.length) % filteredProjects.length)} aria-label="Previous featured project" className="grid h-11 w-11 place-items-center rounded-full border border-[#C8D0D7] bg-white text-[#29333D] transition-colors hover:bg-[#98140E] hover:text-white"><ArrowLeft size={18}/></button>
+                <button type="button" onClick={() => setFeatured((i) => (i + 1) % filteredProjects.length)} aria-label="Next featured project" className="grid h-11 w-11 place-items-center rounded-full bg-[#98140E] text-white transition-colors hover:bg-[#B72D22]"><ArrowRight size={18}/></button>
               </div>
             </div>
             <div className="mt-5 flex gap-[5px]" aria-label="Choose featured image">
-              {PROJECTS.map((item, i) => <button key={item.id} type="button" aria-label={`Feature ${item.title}`} aria-pressed={i === featured} onClick={() => setFeatured(i)} className={`h-[3px] flex-1 transition-colors ${i === featured ? "bg-[#98140E]" : "bg-[#BCC5CD] hover:bg-[#788591]"}`} />)}
+              {filteredProjects.map((item, i) => <button key={item.id} type="button" aria-label={`Feature ${item.title}`} aria-pressed={i === featured} onClick={() => setFeatured(i)} className={`h-[3px] flex-1 transition-colors ${i === featured ? "bg-[#98140E]" : "bg-[#BCC5CD] hover:bg-[#788591]"}`} />)}
             </div>
           </div>
         </div>
@@ -725,13 +754,13 @@ export default function ProjectsPage() {
       <section id="project-gallery" className="relative mx-auto max-w-[1460px] scroll-mt-[90px] px-5 pb-24 pt-20 sm:px-9 sm:pt-24 lg:px-14 lg:pb-32">
         <div className="flex flex-wrap items-end justify-between gap-7">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#98140E]">The collection / 01—04</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#98140E]">The collection / Our works</p>
             <h2 className="mt-4 font-semibold text-[clamp(2.5rem,5.2vw,5.5rem)] leading-[1] tracking-[-.065em] text-[#29333D]">Our <span className="font-serif font-normal italic text-[#98140E]">craft.</span></h2>
           </div>
           <p className="max-w-[380px] text-[14px] leading-[1.8] text-[#71808D]">A focused look at metalwork. Select any photograph to inspect its details.</p>
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-2 border-y border-[#CCD3D9] py-5 sm:mt-12 sm:gap-3">
-          {FILTERS.map((item) => <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`rounded-full border px-4 py-3 text-[10px] font-bold uppercase tracking-[.09em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#98140E] ${filter === item ? "border-[#98140E] bg-[#98140E] text-white" : "border-[#CFD6DD] bg-white text-[#667480] hover:border-[#98140E] hover:text-[#98140E]"}`}>{item}</button>)}
+          {FILTERS.map((item) => <button key={item} type="button" aria-pressed={filter === item} onClick={() => chooseFilter(item)} className={`rounded-full border px-4 py-3 text-[10px] font-bold uppercase tracking-[.09em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#98140E] ${filter === item ? "border-[#98140E] bg-[#98140E] text-white" : "border-[#CFD6DD] bg-white text-[#667480] hover:border-[#98140E] hover:text-[#98140E]"}`}>{item}</button>)}
           <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[.15em] text-[#84909B] sm:block">{String(filteredProjects.length).padStart(2, "0")} selected</span>
         </div>
         {/* Masonry columns let every card have its own intrinsic photo height. */}

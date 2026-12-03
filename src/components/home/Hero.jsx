@@ -3,50 +3,65 @@ import gsap from "gsap";
 import hero1 from "../../assets/hero1.webp";
 import hero2 from "../../assets/hero2.webp";
 import hero3 from "../../assets/hero3.webp";
-import hero4 from "../../assets/hero4.webp";
-import hero5 from "../../assets/hero5.webp";
 import hero6 from "../../assets/hero6.webp";
+import s4 from "../../assets/s4.webp";
+import service7 from "../../assets/service7.webp";
+import service3 from "../../assets/service3.webp";
 
 // CINEMATIC DIRECTOR'S CUT — upgraded from the approved Kinetic Steel 2.0 hero.
 // Same project data and asset structure as your existing Hero.jsx.
 // Edit names, categories and descriptions to match each real photograph.
 const DEFAULT_PROJECTS = [
+  
   {
-    title: "Modern Grill Gate",
-    category: "GRILL GATE FABRICATION",
-    description: "Custom metal gate designs combining a clean finish with everyday security.",
+    title: "Spiral Staircase",
+    category: "STEEL STAIRCASE FABRICATION",
+    description: "Custom spiral staircase designs combining elegant curves, strong steel construction, and smart space-saving functionality.",
     image: hero1,
   },
+  
   {
-    title: "Steel Truss Work",
-    category: "STRUCTURAL STEEL",
-    description: "Precision steel framework and truss fabrication for structural applications.",
+    title: "Compound Gate",
+    category: "COMPOUND GATE FABRICATION",
+    description: "Custom compound gates combining modern architectural designs, durable steel construction, and reliable security for residential and commercial spaces.",
     image: hero2,
   },
+
   {
-    title: "Stainless Steel Work",
-    category: "STAINLESS STEEL",
-    description: "Stainless steel components fabricated with careful attention to detail.",
+    title: "HPL with Laser Compound Gate",
+    category: "PREMIUM COMPOUND GATE FABRICATION",
+    description: "Premium compound gates featuring stylish HPL panels, precision laser-cut metal designs, and durable steel construction for a modern, elegant, and secure entrance.",
     image: hero3,
   },
+
   {
     title: "Rolling Shutter",
     category: "ROLLING SHUTTERS",
     description: "Strong fabricated shutter solutions for everyday commercial use.",
-    image: hero4,
+    image: s4,
   },
+  
   {
-    title: "Custom Metal Work",
-    category: "CUSTOM FABRICATION",
-    description: "Made-to-requirement metalwork for unique project applications.",
-    image: hero5,
+    title: "Steel Truss Work",
+    category: "STRUCTURAL STEEL FABRICATION",
+    description: "Precision-engineered steel truss structures designed for superior strength, durability, and reliable support for industrial sheds, warehouses, and commercial buildings.",
+    image: service7,
   },
+
   {
-    title: "Industrial Fabrication",
-    category: "INDUSTRIAL FABRICATION",
-    description: "Robust fabrication solutions for demanding industrial applications.",
+    title: "Steel Sheet with Pipe Compound Gate",
+    category: "COMPOUND GATE FABRICATION",
+    description: "Modern compound gates featuring durable steel sheet panels, precision-fabricated pipe frames, and a sleek architectural finish for strength, privacy, and lasting security.",
     image: hero6,
   },
+
+  {
+    title: "Stainless Steel Works",
+    category: "STAINLESS STEEL FABRICATION",
+    description: "Premium stainless steel fabrication featuring sleek designs, precision finishing, and corrosion-resistant construction for modern railings, staircases, gates, and architectural applications.",
+    image: service3,
+  },
+
 ];
 
 const RED = "#931D13";
